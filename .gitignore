@@ -1,0 +1,9 @@
+/target/
+/data/
+/.idea/
+*.iml
+/report/*.aux
+/report/*.log
+/report/*.out
+/report/*.toc
+/report/*.pdf

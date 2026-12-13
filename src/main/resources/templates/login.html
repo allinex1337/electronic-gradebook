@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход · Электронная ведомость</title><link rel="stylesheet" href="/app.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <div class="login-intro">
+      <span class="brand-icon" aria-hidden="true">▤</span>
+      <h1>Электронная<br>ведомость</h1>
+      <p>Учебные ведомости, оценки и результаты по предметам.</p>
+    </div>
+    <section class="login-form">
+      <h2>Вход в систему</h2>
+      <p class="muted">Используйте данные своей учётной записи.</p>
+      <p class="error" th:if="${param.error}" role="alert">Неверный логин или пароль.</p>
+      <p class="success" th:if="${param.logout}" role="status">Вы вышли из системы.</p>
+      <form th:action="@{/login}" method="post">
+        <label>Логин<input name="username" autocomplete="username" required autofocus></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button primary" type="submit">Войти</button>
+      </form>
+      <details th:if="${demo}">
+        <summary>Данные для демонстрации</summary>
+        <p>Преподаватель: <code>teacher</code> / <code>teacher-demo</code><br>
+           Студент: <code>student</code> / <code>student-demo</code></p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

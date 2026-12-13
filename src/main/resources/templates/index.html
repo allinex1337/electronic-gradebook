@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" th:content="${_csrf.token}">
+  <meta name="csrf-header" th:content="${_csrf.headerName}">
+  <title>Электронная ведомость</title><link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body th:attr="data-teacher=${teacher}">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">▤</span> Электронная ведомость</a>
+      <div class="account"><div><strong th:text="${name}"></strong><small th:text="${teacher} ? 'Преподаватель' : 'Студент'"></small></div>
+        <form th:action="@{/logout}" method="post"><button class="button ghost-light" type="submit">Выйти</button></form>
+      </div>
+    </div>
+  </header>
+  <main id="app" class="main" aria-busy="true"><p class="muted">Загрузка…</p></main>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
